@@ -98,6 +98,20 @@ Corporate website built with **Next.js 16 (App Router)**, **React 19**, **TypeSc
 
 ---
 
+## Live Deployment Status — Cloudflare Workers (Free Plan)
+- **Live Public URL:** `https://saivora-technologies.saivora-tech.workers.dev`
+- **Worker Name:** `saivora-technologies`
+- **Cloudflare Account:** `Mrinzu636@gmail.com's Account` (`a36c2dd284565cc358d131c35b0fd9b3`)
+- **Current Version ID:** `4196ce7b-a93b-4c4a-b82a-3060c3435336`
+- **Git Branch:** `deploy/cloudflare-workers`
+- **Adapter:** `@opennextjs/cloudflare` `1.21.2` + `wrangler` `4.176.2` (Free Plan, no paid add-ons/billing upgrades)
+- **Upload Size:** `8008.72 KiB` uncompressed / `2006.38 KiB` gzipped (well under 64 MiB Workers Free limit)
+- **Bindings:** `env.ASSETS` (Static Assets), `env.CONTACT_RATE_LIMITER` (5 req/60s native free Rate Limit)
+- **Live Verification:** All 8 content routes, `robots.txt`, `sitemap.xml`, `icon.svg`, `apple-icon`, and `opengraph-image` returned HTTP `200`; unknown route returned HTTP `404` with single `<title>`; all 4 security headers verified live; desktop (`1440x900`), laptop (`1024x768`, HeroVisual 2×2 strip non-truncated/non-overlapping), mobile (`390x844`, 0 overflow + drawer), and `/portfolio` filter/modal verified in browser with zero console errors; `POST /api/contact` verified (`400` empty/bad email, `200` honeypot, `503` unconfigured Resend).
+- **Not Yet Configured:** Resend secrets (`RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`), public contact/social env vars, custom domain, and final approved logo SVGs.
+
+---
+
 ## Remaining Limitations
 - Direct `document.fonts` and `img.naturalWidth` JS evaluation were restricted by the sandboxed browser runner, so font and image checks relied on HTTP asset responses, DOM dimensions, and visual screenshots.
 - The 2×2 docked HeroVisual strip at `1024x768` and final `404` single `<title>` were verified via code/HTML probe after the final build (prior `HeroVisual` overlap fix at `1024px`/`1440px` was visually verified in the browser).

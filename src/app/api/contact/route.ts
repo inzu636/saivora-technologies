@@ -1,9 +1,27 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { sendContactInquiryEmail } from "@/lib/email";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { checkRateLimit, type CloudflareRateLimitBinding } from "@/lib/rate-limit";
+import { sendContactInquiryEmail, type EmailEnvOverrides } from "@/lib/email";
 import { contactFormSchema } from "@/lib/validation";
 
+interface WorkerBindings extends EmailEnvOverrides {
+  CONTACT_RATE_LIMITER?: CloudflareRateLimitBinding;
+}
+
+async function getWorkerBindings(): Promise<WorkerBindings | undefined> {
+  try {
+    const ctx = await getCloudflareContext({ async: true });
+    return ctx?.env as WorkerBindings | undefined;
+  } catch {
+    // Expected when running outside Cloudflare Workers (e.g. local `next dev` / `next start`)
+    return undefined;
+  }
+}
+
 function getClientIp(request: Request): string {
+  const cfIp = request.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     return forwarded.split(",")[0]?.trim() || "unknown";
@@ -12,8 +30,9 @@ function getClientIp(request: Request): string {
 }
 
 export async function POST(request: Request) {
+  const bindings = await getWorkerBindings();
   const clientIp = getClientIp(request);
-  const rate = checkRateLimit(clientIp);
+  const rate = await checkRateLimit(clientIp, bindings?.CONTACT_RATE_LIMITER);
 
   if (!rate.allowed) {
     return NextResponse.json(
@@ -68,12 +87,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const emailResult = await sendContactInquiryEmail(parsed.data);
+  const emailResult = await sendContactInquiryEmail(parsed.data, bindings);
 
   if (!emailResult.sent) {
     if (emailResult.notConfigured) {
       console.warn(
-        "[contact-api] Resend email delivery is not configured. Set RESEND_API_KEY, CONTACT_TO_EMAIL, and CONTACT_FROM_EMAIL on the server."
+        "[contact-api] Resend email delivery is not configured. Set RESEND_API_KEY, CONTACT_TO_EMAIL, and CONTACT_FROM_EMAIL as Cloudflare Worker secrets."
       );
     }
 

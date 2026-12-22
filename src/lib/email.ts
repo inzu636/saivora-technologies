@@ -2,18 +2,33 @@ import { Resend } from "resend";
 import { escapeHtml, isValidConfiguredEmail, sanitizeText } from "@/lib/utils";
 import type { ValidatedContactInput } from "@/lib/validation";
 
+export interface EmailEnvOverrides {
+  RESEND_API_KEY?: string;
+  CONTACT_TO_EMAIL?: string;
+  CONTACT_FROM_EMAIL?: string;
+}
+
 export interface EmailConfigStatus {
   configured: boolean;
   missing: string[];
 }
 
-export function getEmailConfigStatus(): EmailConfigStatus {
+function resolveEnvValues(overrides?: EmailEnvOverrides) {
+  return {
+    apiKey: (overrides?.RESEND_API_KEY ?? process.env.RESEND_API_KEY ?? "").trim(),
+    toEmail: (overrides?.CONTACT_TO_EMAIL ?? process.env.CONTACT_TO_EMAIL ?? "").trim(),
+    fromEmail: (overrides?.CONTACT_FROM_EMAIL ?? process.env.CONTACT_FROM_EMAIL ?? "").trim(),
+  };
+}
+
+export function getEmailConfigStatus(overrides?: EmailEnvOverrides): EmailConfigStatus {
+  const { apiKey, toEmail, fromEmail } = resolveEnvValues(overrides);
   const missing: string[] = [];
-  if (!process.env.RESEND_API_KEY?.trim()) missing.push("RESEND_API_KEY");
-  if (!isValidConfiguredEmail(process.env.CONTACT_TO_EMAIL?.trim() || "")) {
+  if (!apiKey) missing.push("RESEND_API_KEY");
+  if (!isValidConfiguredEmail(toEmail)) {
     missing.push("CONTACT_TO_EMAIL");
   }
-  if (!process.env.CONTACT_FROM_EMAIL?.trim()) {
+  if (!fromEmail) {
     missing.push("CONTACT_FROM_EMAIL");
   }
   return {
@@ -23,9 +38,10 @@ export function getEmailConfigStatus(): EmailConfigStatus {
 }
 
 export async function sendContactInquiryEmail(
-  data: ValidatedContactInput
+  data: ValidatedContactInput,
+  overrides?: EmailEnvOverrides
 ): Promise<{ sent: boolean; error?: string; notConfigured?: boolean }> {
-  const status = getEmailConfigStatus();
+  const status = getEmailConfigStatus(overrides);
   if (!status.configured) {
     return {
       sent: false,
@@ -35,9 +51,7 @@ export async function sendContactInquiryEmail(
     };
   }
 
-  const apiKey = process.env.RESEND_API_KEY!.trim();
-  const toEmail = process.env.CONTACT_TO_EMAIL!.trim();
-  const fromEmail = process.env.CONTACT_FROM_EMAIL!.trim();
+  const { apiKey, toEmail, fromEmail } = resolveEnvValues(overrides);
 
   const resend = new Resend(apiKey);
 

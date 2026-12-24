@@ -21,7 +21,7 @@ export default function PortfolioPage() {
         description="A curated set of internal demonstration concepts illustrating how we approach websites, web applications, e-commerce platforms, and custom business software."
       />
 
-      <section className="bg-pearl py-16 sm:py-20">
+      <section className="bg-bg-primary py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PortfolioShowcase />
         </div>
@@ -31,7 +31,7 @@ export default function PortfolioPage() {
         eyebrow="Your Project Next"
         heading="Want to Build Something Tailored to Your Brand?"
         description="Share your vision and let's turn your concept into a working, maintainable digital product."
-        buttonLabel="Start a Project"
+        buttonLabel="Let's Discuss Your Project"
         buttonHref="/contact"
       />
     </>

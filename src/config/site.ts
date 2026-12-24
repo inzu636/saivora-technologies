@@ -1,4 +1,11 @@
-import type { ExpertiseItem, IndustryItem, ProcessStep, WhyChooseItem, CoreValueItem } from "@/types";
+import type {
+  ExpertiseItem,
+  IndustryItem,
+  ProcessStep,
+  WhyChooseItem,
+  CoreValueItem,
+  TestimonialItem,
+} from "@/types";
 
 function cleanPlaceholder(value: string | undefined): string {
   if (!value) return "";
@@ -19,11 +26,9 @@ export const siteConfig = {
   shortName: "SAIVORA",
   tagline: "Technology with Purpose",
   description:
-    "SAIVORA TECHNOLOGIES is an emerging IT services and software development company helping businesses grow through modern websites, custom software, web applications, automation, and AI integration.",
+    "SAIVORA TECHNOLOGIES helps businesses transform their ideas into powerful digital products through custom software, modern web applications, intelligent automation, and scalable technology solutions.",
   shortIntro:
-    "Building modern websites, scalable web applications, custom software, and purposeful digital solutions for growing businesses.",
-  // Configure via NEXT_PUBLIC_SITE_URL in .env.local / Vercel.
-  // Empty string ensures unresolved placeholders are never exposed in public HTML.
+    "Engineering modern websites, custom software, scalable web applications, intelligent automation, and purposeful digital solutions for growing businesses.",
   websiteUrl: normalizedSiteUrl,
   canonicalBase: normalizedSiteUrl || "http://localhost:3000",
   isProductionUrlConfigured: Boolean(normalizedSiteUrl),
@@ -45,131 +50,142 @@ export const siteConfig = {
   },
 
   defaultWhatsappMessage:
-    "Hello SAIVORA TECHNOLOGIES, I would like to discuss a project inquiry.",
+    "Hello SAIVORA TECHNOLOGIES, I would like to discuss a project consultation.",
 
   // Centralized list of supported technologies — set enabled: false to hide any item.
   expertise: [
-    { name: "HTML5", category: "Frontend", enabled: true },
-    { name: "CSS3", category: "Frontend", enabled: true },
-    { name: "JavaScript", category: "Frontend", enabled: true },
     { name: "React.js", category: "Frontend", enabled: true },
     { name: "Next.js", category: "Frontend", enabled: true },
     { name: "Node.js", category: "Backend", enabled: true },
     { name: "Express.js", category: "Backend", enabled: true },
-    { name: "PHP", category: "Backend", enabled: true },
-    { name: "Python", category: "Backend", enabled: true },
     { name: "MongoDB", category: "Database", enabled: true },
-    { name: "Cloud & Deployment", category: "Cloud & AI", enabled: true },
-    { name: "AI Integration", category: "Cloud & AI", enabled: true },
+    { name: "Python", category: "Backend", enabled: true },
+    { name: "Django", category: "Backend", enabled: true },
+    { name: "PostgreSQL", category: "Database", enabled: true },
+    { name: "Tailwind CSS", category: "Styling & AI", enabled: true },
+    { name: "AI Integrations", category: "Styling & AI", enabled: true },
   ] satisfies ExpertiseItem[],
 
   whyChooseUs: [
     {
-      title: "Client-Focused Solutions",
+      tag: "Approach",
+      title: "Custom-Built Solutions",
       description:
-        "Every engagement begins with understanding your business goals, audience, and operational challenges before selecting tools.",
+        "Every product begins with your business workflows, users, and goals—never forced into rigid one-size-fits-all templates.",
     },
     {
+      tag: "Stack",
       title: "Modern Technologies",
       description:
-        "We build on proven, maintainable frameworks and clean architecture that stand the test of time and remain easy to evolve.",
+        "Proven, maintainable frameworks and clean TypeScript foundations keep your platform reliable and easy for teams to evolve.",
     },
     {
-      title: "Quality-Driven Development",
+      tag: "Architecture",
+      title: "Scalable Architecture",
       description:
-        "Thoughtful engineering, structured code reviews, and thorough testing ensure dependable behavior across devices and browsers.",
+        "Modular APIs, clean data models, and cloud-ready deployment patterns allow new features and capacity to grow smoothly.",
     },
     {
-      title: "Scalable Digital Products",
+      tag: "Experience",
+      title: "User-Focused Design",
       description:
-        "From initial launch to future modules, our applications are structured so new features can be added cleanly as your business grows.",
+        "Thoughtful hierarchy, crisp dark/light readability, and accessible interactions turn complex tools into intuitive experiences.",
     },
     {
-      title: "Transparent Communication",
-      description:
-        "Clear milestones, honest technical recommendations, and regular updates keep you informed at every stage of delivery.",
-    },
-    {
+      tag: "Continuity",
       title: "Reliable Support",
       description:
-        "We stay available beyond launch for updates, bug fixes, security maintenance, and continuous improvements.",
+        "Structured post-launch updates, performance tuning, security hygiene, and responsive technical assistance when you need it.",
+    },
+    {
+      tag: "Partnership",
+      title: "Transparent Communication",
+      description:
+        "Honest technical recommendations, clear milestones, and open documentation keep you in complete control of your product.",
     },
   ] satisfies WhyChooseItem[],
 
   workingProcess: [
     {
       number: "01",
-      title: "Understand Requirements",
+      title: "Discovery & Planning",
       description:
-        "We listen carefully to your business goals, target users, core workflows, and project constraints.",
+        "We analyze business objectives, target users, operational bottlenecks, and technical scope to establish a clear roadmap.",
     },
     {
       number: "02",
-      title: "Planning & Strategy",
+      title: "UI/UX Design",
       description:
-        "We define the sitemap, technical architecture, feature scope, and delivery milestones clearly.",
+        "We craft clean interfaces, responsive layouts, and cohesive design systems focused on clarity and effortless usability.",
     },
     {
       number: "03",
-      title: "Design & Development",
+      title: "Development",
       description:
-        "We craft clean user interfaces and engineer responsive, maintainable frontend and backend code.",
+        "Engineers build fast, maintainable frontend, backend, API, and database layers using modern best practices.",
     },
     {
       number: "04",
-      title: "Testing & Quality Check",
+      title: "Testing & Quality Assurance",
       description:
-        "Every workflow is verified across desktop, tablet, and mobile devices for reliability, speed, and accessibility.",
+        "Every flow is checked across desktop, laptop, tablet, and mobile viewports for reliability, accessibility, and speed.",
     },
     {
       number: "05",
-      title: "Launch & Deployment",
+      title: "Deployment",
       description:
-        "We prepare production builds, configure environment variables, and assist with deployment on your own domain and hosting.",
+        "We configure production builds, environment secrets, security headers, and smooth launches on your chosen hosting platform.",
     },
     {
       number: "06",
-      title: "Support & Maintenance",
+      title: "Maintenance & Support",
       description:
-        "Post-launch updates, performance tuning, security patches, and technical assistance keep your product healthy.",
+        "Ongoing updates, bug fixes, security maintenance, and iterative feature enhancements keep your product performing smoothly.",
     },
   ] satisfies ProcessStep[],
 
   industries: [
     {
+      name: "Hospitality",
+      description:
+        "Booking-friendly websites, guest inquiry flows, and digital showcase platforms built for modern hospitality businesses.",
+      icon: "hotel",
+    },
+    {
       name: "Healthcare",
-      description: "Clean informational sites, appointment booking interfaces, and patient-friendly portals.",
+      description:
+        "Clean informational websites, appointment request workflows, and accessible patient-friendly web interfaces.",
       icon: "heart-pulse",
     },
     {
       name: "Education",
-      description: "Course websites, academic portals, and structured student management dashboards.",
+      description:
+        "Course portals, academic websites, and structured learning or student management dashboard concepts.",
       icon: "graduation-cap",
     },
     {
-      name: "Retail & E-commerce",
-      description: "Modern online storefronts, product catalogs, checkout flows, and order management tools.",
-      icon: "store",
-    },
-    {
       name: "Real Estate",
-      description: "Property listing websites, inquiry capture funnels, and visual showcase platforms.",
+      description:
+        "Property listing showcases, search and filter experiences, and streamlined viewing inquiry funnels.",
       icon: "building-2",
     },
     {
-      name: "Startups",
-      description: "MVP web applications, launch websites, and scalable foundations ready to iterate quickly.",
+      name: "Retail & E-commerce",
+      description:
+        "Responsive online stores, product catalog management, smooth checkout flows, and order tracking systems.",
+      icon: "store",
+    },
+    {
+      name: "Manufacturing",
+      description:
+        "Internal operational dashboards, inventory tracking workflows, and clear B2B capability websites.",
+      icon: "factory",
+    },
+    {
+      name: "Startups & Small Businesses",
+      description:
+        "Launch-ready MVP web applications, corporate websites, and practical automation foundations built to scale.",
       icon: "rocket",
-    },
-    {
-      name: "Small & Medium Businesses",
-      description: "Practical business websites, internal workflow tools, and digital visibility solutions.",
-      icon: "briefcase",
-    },
-    {
-      name: "Professional Services",
-      description: "Credibility-focused corporate sites and inquiry workflows for consultants and agencies.",
-      icon: "layers",
     },
   ] satisfies IndustryItem[],
 
@@ -206,21 +222,37 @@ export const siteConfig = {
     },
   ] satisfies CoreValueItem[],
 
+  // Only populate with genuine, verified client testimonials.
+  // The Testimonials section stays hidden while this array is empty.
+  testimonials: [] as TestimonialItem[],
+
   serviceDropdownOptions: [
     "Website Development",
     "Custom Software Development",
     "Web Application Development",
     "E-commerce Development",
+    "Mobile Application Development",
     "UI/UX Design",
-    "Digital Marketing",
-    "AI Integration",
-    "Website Maintenance",
+    "AI Integration & Automation",
+    "Website Maintenance & Support",
     "Other",
   ],
 
   budgetOptions: [
-    { group: "INR (₹)", options: ["Under ₹10,000", "₹10,000–₹25,000", "₹25,000–₹50,000", "₹50,000–₹1,00,000", "Above ₹1,00,000"] },
-    { group: "USD ($)", options: ["Under $500", "$500–$1,000", "$1,000–$5,000", "Above $5,000"] },
+    {
+      group: "INR (₹)",
+      options: [
+        "Under ₹10,000",
+        "₹10,000–₹25,000",
+        "₹25,000–₹50,000",
+        "₹50,000–₹1,00,000",
+        "Above ₹1,00,000",
+      ],
+    },
+    {
+      group: "USD ($)",
+      options: ["Under $500", "$500–$1,000", "$1,000–$5,000", "Above $5,000"],
+    },
     { group: "Other", options: ["Not decided"] },
   ],
 };

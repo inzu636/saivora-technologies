@@ -98,6 +98,21 @@ Corporate website built with **Next.js 16 (App Router)**, **React 19**, **TypeSc
 
 ---
 
+## Phase 6 — Premium Dark-Theme Redesign (`redesign/dark-indigo-ui`)
+- [x] Switched to dark architectural palette (`#080D1B`, `#0E1628`, `#111D32`, `#6366F1` indigo, `#38BDF8` sky, `#F8FAFC`, `#94A3B8`, subtle slate borders) inspired by Linear/Stripe/Vercel/Framer
+- [x] Updated typography to `Space Grotesk` (headings) + `Inter` (body) via `next/font/google`
+- [x] Updated brand SVGs (`saivora-logo-dark.svg`, `saivora-mark.svg`, `icon.svg`), `apple-icon.tsx`, and `opengraph-image.tsx`
+- [x] Redesigned sticky `Header` (transparent initially, blurred dark on scroll, smooth Framer Motion `Services` dropdown, mobile accordion drawer, `Get a Free Consultation` CTA) and 5-column `Footer`
+- [x] Built new abstract connected-architecture `HeroVisual`, `TechMarquee` (10 configured technologies), asymmetric Bento `Why Choose SAIVORA`, 6-step scroll-triggered vertical `Development Process` timeline, distinct `SAIVORA Products` section (`Available` / `In Development` / `Coming Soon`, zero fake products), conditional `Testimonials` (hidden while empty), and embedded homepage `ContactForm`
+- [x] Updated all subpages (`/about`, `/services`, `/solutions`, `/portfolio`, `/contact`, `/privacy-policy`, `/terms`, `not-found.tsx`) cohesively; preserved all existing routes, `/api/contact`, Zod validation, Resend integration, and Cloudflare Workers config
+- [x] Updated `eslint.config.mjs` to ignore `.open-next/**` and `.wrangler/**`
+- [x] Fixed empty `testimonials` array type narrowing (`[] as TestimonialItem[]`) and hero CTA wrapping (`whitespace-nowrap` + `sm:flex-wrap`)
+- [x] Browser QA passed on `1440x900`, `1024x768`, `768x1024`, and `390x844` with zero console errors, zero horizontal overflow, working dropdown/accordion/filters/modal/`Escape`, and valid form error states
+
+*(Note: Previous live deployment at `https://saivora-technologies.saivora-tech.workers.dev` still reflects branch `deploy/cloudflare-workers` commit `54cc477` until this branch is approved and redeployed.)*
+
+---
+
 ## Live Deployment Status — Cloudflare Workers (Free Plan)
 - **Live Public URL:** `https://saivora-technologies.saivora-tech.workers.dev`
 - **Worker Name:** `saivora-technologies`

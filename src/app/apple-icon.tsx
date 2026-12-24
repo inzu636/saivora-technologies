@@ -16,7 +16,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#14243A",
+          background: "#080D1B",
           borderRadius: "36px",
         }}
       >
@@ -28,8 +28,8 @@ export default function AppleIcon() {
             width: "110px",
             height: "110px",
             borderRadius: "28px",
-            background: "linear-gradient(135deg, #12AFA5 0%, #2864DC 52%, #7161D9 100%)",
-            color: "#FFFFFF",
+            background: "linear-gradient(135deg, #38BDF8 0%, #6366F1 100%)",
+            color: "#080D1B",
             fontSize: "68px",
             fontWeight: 800,
             letterSpacing: "-0.04em",

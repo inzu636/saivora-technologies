@@ -21,7 +21,7 @@ export const solutionsData: SolutionItem[] = [
       "Supports ongoing organic search visibility and lead capture",
     ],
     icon: "globe",
-    accent: "teal",
+    accent: "sky",
     relatedService: "Website Development",
   },
   {
@@ -44,7 +44,7 @@ export const solutionsData: SolutionItem[] = [
       "Lowers the risk of manual copy-paste mistakes",
     ],
     icon: "workflow",
-    accent: "blue",
+    accent: "indigo",
     relatedService: "Custom Software Development",
   },
   {
@@ -67,7 +67,7 @@ export const solutionsData: SolutionItem[] = [
       "Tailored workflows without paying for bloated unused features",
     ],
     icon: "layout-dashboard",
-    accent: "purple",
+    accent: "indigo",
     relatedService: "Custom Software Development",
   },
   {
@@ -90,7 +90,7 @@ export const solutionsData: SolutionItem[] = [
       "Creates a foundation ready for promotions and catalog growth",
     ],
     icon: "shopping-bag",
-    accent: "teal",
+    accent: "sky",
     relatedService: "E-commerce Development",
   },
   {
@@ -113,7 +113,7 @@ export const solutionsData: SolutionItem[] = [
       "Retains full code ownership and architectural flexibility",
     ],
     icon: "app-window",
-    accent: "blue",
+    accent: "indigo",
     relatedService: "Web Application Development",
   },
   {
@@ -136,7 +136,7 @@ export const solutionsData: SolutionItem[] = [
       "Keeps API keys and business data handled securely server-side",
     ],
     icon: "sparkles",
-    accent: "purple",
+    accent: "indigo",
     relatedService: "AI Integration",
   },
   {
@@ -159,7 +159,7 @@ export const solutionsData: SolutionItem[] = [
       "Supports informed decisions using clean measurement setup",
     ],
     icon: "trending-up",
-    accent: "teal",
+    accent: "sky",
     relatedService: "Digital Marketing",
   },
 ];

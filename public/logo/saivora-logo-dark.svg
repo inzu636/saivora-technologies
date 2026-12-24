@@ -1,17 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" width="280" height="56" fill="none" role="img" aria-label="SAIVORA TECHNOLOGIES logo">
   <defs>
     <linearGradient id="saivora-dark-g1" x1="8" y1="6" x2="46" y2="33" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#12AFA5" />
-      <stop offset="55%" stop-color="#2864DC" />
-      <stop offset="100%" stop-color="#7161D9" />
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#6366F1" />
     </linearGradient>
     <linearGradient id="saivora-dark-g2" x1="46" y1="23" x2="8" y2="50" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7161D9" />
-      <stop offset="50%" stop-color="#2864DC" />
-      <stop offset="100%" stop-color="#12AFA5" />
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#38BDF8" />
     </linearGradient>
   </defs>
-  <!-- Geometric S Symbol -->
   <g transform="translate(2, 2) scale(0.8125)">
     <path
       d="M17 16.5L32 7.5L51 18.5L43.5 23L32 16.3L24.5 20.7L44.5 32.3L37 36.8L13 22.8C11.4 21.8 11.4 19.7 13 18.7L17 16.5Z"
@@ -23,24 +20,23 @@
     />
     <path
       d="M27 27.2L37 36.8L29.5 41.2L19.5 31.7L27 27.2Z"
-      fill="#FFFFFF"
-      fill-opacity="0.16"
+      fill="#F8FAFC"
+      fill-opacity="0.18"
     />
   </g>
-  <!-- Wordmark for dark background -->
   <text
     x="62"
     y="30"
-    fill="#FFFFFF"
-    font-family="'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif"
+    fill="#F8FAFC"
+    font-family="'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif"
     font-size="25"
-    font-weight="800"
+    font-weight="700"
     letter-spacing="3.2"
   >SAIVORA</text>
   <text
     x="63.5"
     y="45"
-    fill="#9FB3C8"
+    fill="#94A3B8"
     font-family="'Inter', ui-sans-serif, system-ui, sans-serif"
     font-size="9.5"
     font-weight="600"

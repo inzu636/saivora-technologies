@@ -118,24 +118,24 @@ export function ContactForm() {
   };
 
   const inputBase =
-    "mt-1.5 w-full rounded-lg border bg-pearl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/20";
+    "mt-1.5 w-full rounded-lg border bg-bg-primary/90 px-3.5 py-2.5 text-sm text-ink-light placeholder:text-ink-dim transition-colors focus:border-sky focus:outline-none focus:ring-2 focus:ring-sky/20";
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="card-surface rounded-2xl p-6 sm:p-8"
+      className="card-dark rounded-2xl p-6 sm:p-8"
       aria-label="Project inquiry form"
     >
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-ink">Send an Inquiry</h2>
-        <p className="mt-1.5 text-sm text-muted">
+        <h2 className="text-2xl font-bold text-ink-light">Send an Inquiry</h2>
+        <p className="mt-1.5 text-sm text-ink-muted">
           Share a brief overview of your requirements. Fields marked with{" "}
-          <span className="text-red-600">*</span> are required.
+          <span className="text-sky">*</span> are required.
         </p>
       </div>
 
-      {/* Honeypot Field (hidden from real users) */}
+      {/* Honeypot Field */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="contact-website">Leave this field empty</label>
         <input
@@ -150,10 +150,9 @@ export function ContactForm() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {/* Full Name */}
         <div>
-          <label htmlFor="fullName" className="block text-sm font-semibold text-ink">
-            Full Name <span className="text-red-600">*</span>
+          <label htmlFor="fullName" className="block text-sm font-medium text-ink-light">
+            Full Name <span className="text-sky">*</span>
           </label>
           <input
             id="fullName"
@@ -168,20 +167,19 @@ export function ContactForm() {
             placeholder="Your full name"
             className={cn(
               inputBase,
-              fieldErrors.fullName ? "border-red-500" : "border-border-soft"
+              fieldErrors.fullName ? "border-red-400" : "border-[rgba(148,163,184,0.2)]"
             )}
           />
           {fieldErrors.fullName ? (
-            <p id="fullName-error" className="mt-1.5 text-xs font-medium text-red-600">
+            <p id="fullName-error" className="mt-1.5 text-xs font-medium text-red-400">
               {fieldErrors.fullName}
             </p>
           ) : null}
         </div>
 
-        {/* Email */}
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-ink">
-            Email Address <span className="text-red-600">*</span>
+          <label htmlFor="email" className="block text-sm font-medium text-ink-light">
+            Email Address <span className="text-sky">*</span>
           </label>
           <input
             id="email"
@@ -196,20 +194,19 @@ export function ContactForm() {
             placeholder="you@company.com"
             className={cn(
               inputBase,
-              fieldErrors.email ? "border-red-500" : "border-border-soft"
+              fieldErrors.email ? "border-red-400" : "border-[rgba(148,163,184,0.2)]"
             )}
           />
           {fieldErrors.email ? (
-            <p id="email-error" className="mt-1.5 text-xs font-medium text-red-600">
+            <p id="email-error" className="mt-1.5 text-xs font-medium text-red-400">
               {fieldErrors.email}
             </p>
           ) : null}
         </div>
 
-        {/* Phone Number */}
         <div>
-          <label htmlFor="phone" className="block text-sm font-semibold text-ink">
-            Phone Number <span className="text-red-600">*</span>
+          <label htmlFor="phone" className="block text-sm font-medium text-ink-light">
+            Phone Number <span className="text-sky">*</span>
           </label>
           <input
             id="phone"
@@ -224,20 +221,19 @@ export function ContactForm() {
             placeholder="+91 / +1 phone number"
             className={cn(
               inputBase,
-              fieldErrors.phone ? "border-red-500" : "border-border-soft"
+              fieldErrors.phone ? "border-red-400" : "border-[rgba(148,163,184,0.2)]"
             )}
           />
           {fieldErrors.phone ? (
-            <p id="phone-error" className="mt-1.5 text-xs font-medium text-red-600">
+            <p id="phone-error" className="mt-1.5 text-xs font-medium text-red-400">
               {fieldErrors.phone}
             </p>
           ) : null}
         </div>
 
-        {/* Company Name (optional) */}
         <div>
-          <label htmlFor="companyName" className="block text-sm font-semibold text-ink">
-            Company Name <span className="font-normal text-muted">(optional)</span>
+          <label htmlFor="companyName" className="block text-sm font-medium text-ink-light">
+            Company Name <span className="font-normal text-ink-dim">(optional)</span>
           </label>
           <input
             id="companyName"
@@ -247,14 +243,13 @@ export function ContactForm() {
             value={values.companyName}
             onChange={(e) => handleChange("companyName", e.target.value)}
             placeholder="Your company or organization"
-            className={cn(inputBase, "border-border-soft")}
+            className={cn(inputBase, "border-[rgba(148,163,184,0.2)]")}
           />
         </div>
 
-        {/* Service Required */}
         <div>
-          <label htmlFor="service" className="block text-sm font-semibold text-ink">
-            Service Required <span className="text-red-600">*</span>
+          <label htmlFor="service" className="block text-sm font-medium text-ink-light">
+            Service Required <span className="text-sky">*</span>
           </label>
           <select
             id="service"
@@ -266,28 +261,29 @@ export function ContactForm() {
             aria-describedby={fieldErrors.service ? "service-error" : undefined}
             className={cn(
               inputBase,
-              fieldErrors.service ? "border-red-500" : "border-border-soft",
-              !values.service && "text-muted"
+              fieldErrors.service ? "border-red-400" : "border-[rgba(148,163,184,0.2)]",
+              !values.service && "text-ink-dim"
             )}
           >
-            <option value="">Select a service</option>
+            <option value="" className="bg-bg-secondary text-ink-muted">
+              Select a service
+            </option>
             {siteConfig.serviceDropdownOptions.map((service) => (
-              <option key={service} value={service} className="text-ink">
+              <option key={service} value={service} className="bg-bg-secondary text-ink-light">
                 {service}
               </option>
             ))}
           </select>
           {fieldErrors.service ? (
-            <p id="service-error" className="mt-1.5 text-xs font-medium text-red-600">
+            <p id="service-error" className="mt-1.5 text-xs font-medium text-red-400">
               {fieldErrors.service}
             </p>
           ) : null}
         </div>
 
-        {/* Project Budget (optional) */}
         <div>
-          <label htmlFor="budget" className="block text-sm font-semibold text-ink">
-            Project Budget <span className="font-normal text-muted">(optional)</span>
+          <label htmlFor="budget" className="block text-sm font-medium text-ink-light">
+            Project Budget <span className="font-normal text-ink-dim">(optional)</span>
           </label>
           <select
             id="budget"
@@ -296,15 +292,25 @@ export function ContactForm() {
             onChange={(e) => handleChange("budget", e.target.value)}
             className={cn(
               inputBase,
-              "border-border-soft",
-              !values.budget && "text-muted"
+              "border-[rgba(148,163,184,0.2)]",
+              !values.budget && "text-ink-dim"
             )}
           >
-            <option value="">Select estimated budget</option>
+            <option value="" className="bg-bg-secondary text-ink-muted">
+              Select estimated budget
+            </option>
             {siteConfig.budgetOptions.map((group) => (
-              <optgroup key={group.group} label={group.group} className="text-ink">
+              <optgroup
+                key={group.group}
+                label={group.group}
+                className="bg-bg-secondary text-ink-light"
+              >
                 {group.options.map((option) => (
-                  <option key={option} value={option} className="text-ink">
+                  <option
+                    key={option}
+                    value={option}
+                    className="bg-bg-secondary text-ink-light"
+                  >
                     {option}
                   </option>
                 ))}
@@ -314,10 +320,9 @@ export function ContactForm() {
         </div>
       </div>
 
-      {/* Message */}
       <div className="mt-5">
-        <label htmlFor="message" className="block text-sm font-semibold text-ink">
-          Project Details / Message <span className="text-red-600">*</span>
+        <label htmlFor="message" className="block text-sm font-medium text-ink-light">
+          Project Details <span className="text-sky">*</span>
         </label>
         <textarea
           id="message"
@@ -332,31 +337,30 @@ export function ContactForm() {
           className={cn(
             inputBase,
             "resize-y",
-            fieldErrors.message ? "border-red-500" : "border-border-soft"
+            fieldErrors.message ? "border-red-400" : "border-[rgba(148,163,184,0.2)]"
           )}
         />
         {fieldErrors.message ? (
-          <p id="message-error" className="mt-1.5 text-xs font-medium text-red-600">
+          <p id="message-error" className="mt-1.5 text-xs font-medium text-red-400">
             {fieldErrors.message}
           </p>
         ) : null}
       </div>
 
-      {/* Status Alert */}
       {statusMessage ? (
         <div
           role={statusMessage.type === "error" ? "alert" : "status"}
           className={cn(
             "mt-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm",
             statusMessage.type === "success"
-              ? "border-teal/40 bg-teal/10 text-navy"
-              : "border-red-200 bg-red-50 text-red-800"
+              ? "border-sky/40 bg-sky/10 text-ink-light"
+              : "border-red-400/35 bg-red-500/10 text-red-200"
           )}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-dark" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky" aria-hidden="true" />
           ) : (
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
           )}
           <span className="leading-relaxed">{statusMessage.text}</span>
         </div>
@@ -366,7 +370,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-semibold text-pearl transition-all duration-200 hover:bg-navy-light disabled:cursor-not-allowed disabled:opacity-65 shadow-[0_8px_20px_-10px_rgba(20,36,58,0.55)]"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white shadow-[0_0_0_1px_rgba(99,102,241,0.5),0_10px_28px_-10px_rgba(99,102,241,0.75)] transition-all duration-200 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-65"
         >
           {submitting ? (
             <>
@@ -381,8 +385,8 @@ export function ContactForm() {
           )}
         </button>
 
-        <p className="text-xs text-muted">
-          Protected with server-side validation and spam filtering.
+        <p className="text-xs text-ink-dim">
+          Protected with server-side validation, honeypot, and rate limiting.
         </p>
       </div>
     </form>

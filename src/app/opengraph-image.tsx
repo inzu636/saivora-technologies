@@ -20,8 +20,8 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px 84px",
           background:
-            "radial-gradient(circle at 85% 20%, rgba(18,175,165,0.28), transparent 45%), radial-gradient(circle at 80% 80%, rgba(113,97,217,0.32), transparent 45%), #14243A",
-          color: "#FFFFFF",
+            "radial-gradient(circle at 80% 18%, rgba(99,102,241,0.32), transparent 45%), radial-gradient(circle at 85% 80%, rgba(56,189,248,0.22), transparent 48%), #080D1B",
+          color: "#F8FAFC",
           fontFamily: "sans-serif",
         }}
       >
@@ -31,45 +31,45 @@ export default function OpenGraphImage() {
               width: "56px",
               height: "56px",
               borderRadius: "16px",
-              background: "linear-gradient(135deg, #12AFA5 0%, #2864DC 52%, #7161D9 100%)",
+              background: "linear-gradient(135deg, #38BDF8 0%, #6366F1 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: "32px",
               fontWeight: 800,
-              color: "#FFFFFF",
+              color: "#080D1B",
             }}
           >
             S
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: "28px", fontWeight: 800, letterSpacing: "4px" }}>
+            <div style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "4px" }}>
               SAIVORA
             </div>
-            <div style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "5px", color: "#9FB3C8" }}>
+            <div style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "5px", color: "#94A3B8" }}>
               TECHNOLOGIES
             </div>
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", maxWidth: "820px" }}>
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: "900px" }}>
           <div
             style={{
-              fontSize: "18px",
+              fontSize: "16px",
               fontWeight: 700,
               letterSpacing: "3px",
               textTransform: "uppercase",
-              color: "#12AFA5",
+              color: "#38BDF8",
               marginBottom: "20px",
             }}
           >
             {siteConfig.tagline}
           </div>
-          <div style={{ fontSize: "58px", fontWeight: 800, lineHeight: 1.1 }}>
-            Transforming Ideas Into Digital Reality.
+          <div style={{ fontSize: "54px", fontWeight: 700, lineHeight: 1.1 }}>
+            Engineering Digital Solutions That Move Businesses Forward.
           </div>
-          <div style={{ fontSize: "24px", color: "#CBD5E1", marginTop: "24px", lineHeight: 1.45 }}>
-            Modern websites, custom software, web applications, business automation &amp; AI integration.
+          <div style={{ fontSize: "22px", color: "#94A3B8", marginTop: "24px", lineHeight: 1.45 }}>
+            Custom software, modern web applications, intelligent automation, and scalable technology solutions.
           </div>
         </div>
 
@@ -78,14 +78,14 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(255,255,255,0.14)",
+            borderTop: "1px solid rgba(148,163,184,0.2)",
             paddingTop: "24px",
             fontSize: "18px",
-            color: "#9FB3C8",
+            color: "#94A3B8",
           }}
         >
-          <span>IT Services • Software Development • Digital Solutions</span>
-          <span style={{ color: "#12AFA5", fontWeight: 700 }}>SAIVORA TECHNOLOGIES</span>
+          <span>Software Engineering • Web &amp; Mobile • AI Automation</span>
+          <span style={{ color: "#38BDF8", fontWeight: 700 }}>SAIVORA TECHNOLOGIES</span>
         </div>
       </div>
     ),

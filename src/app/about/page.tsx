@@ -58,7 +58,7 @@ export default function AboutPage() {
       />
 
       {/* Who We Are */}
-      <section className="bg-pearl py-20 sm:py-24">
+      <section className="bg-bg-primary py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <Reveal className="lg:col-span-5">
             <SectionHeading
@@ -66,17 +66,20 @@ export default function AboutPage() {
               title="Purposeful Technology for Modern Businesses"
             />
           </Reveal>
-          <Reveal delay={0.08} className="space-y-5 text-[15px] leading-relaxed text-muted sm:text-base lg:col-span-7">
+          <Reveal
+            delay={0.06}
+            className="space-y-5 text-[15px] leading-relaxed text-ink-muted sm:text-base lg:col-span-7"
+          >
             <p>
-              <strong className="font-semibold text-ink">SAIVORA TECHNOLOGIES</strong> is
-              an emerging IT services and software development company dedicated to
+              <strong className="font-semibold text-ink-light">SAIVORA TECHNOLOGIES</strong>{" "}
+              is an emerging IT services and software development company dedicated to
               building clear, scalable, and trustworthy digital products for businesses.
             </p>
             <p>
               Our capabilities span professional website development, custom software
-              engineering, full-stack web applications, e-commerce platforms, UI/UX design,
-              digital marketing fundamentals, practical AI integration, and ongoing
-              maintenance.
+              engineering, full-stack web applications, e-commerce platforms, mobile app
+              experiences, UI/UX design, practical AI integration &amp; automation, and
+              ongoing maintenance.
             </p>
             <p>
               We believe credible technology partnerships are built on honesty, thoughtful
@@ -88,40 +91,38 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="bg-surface py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <Reveal>
-              <div className="card-surface h-full rounded-3xl p-8 sm:p-10">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-teal/15 text-teal-dark">
-                  <Target className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <h2 className="mt-6 text-2xl font-bold text-ink">Our Mission</h2>
-                <p className="mt-4 text-base leading-relaxed text-muted">
-                  To help businesses solve problems and grow through accessible, reliable
-                  and innovative technology solutions.
-                </p>
-              </div>
-            </Reveal>
+      <section className="bg-bg-secondary border-y border-[rgba(148,163,184,0.12)] py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+          <Reveal>
+            <div className="card-dark h-full rounded-3xl p-8 sm:p-10">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-sky/25 bg-sky/10 text-sky">
+                <Target className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h2 className="mt-6 text-2xl font-bold text-ink-light">Our Mission</h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-muted">
+                To help businesses solve problems and grow through accessible, reliable and
+                innovative technology solutions.
+              </p>
+            </div>
+          </Reveal>
 
-            <Reveal delay={0.08}>
-              <div className="h-full rounded-3xl border border-white/10 bg-navy p-8 text-pearl shadow-[0_20px_50px_-24px_rgba(20,36,58,0.55)] sm:p-10">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-purple/25 text-[#B4A9F7]">
-                  <Compass className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <h2 className="mt-6 text-2xl font-bold text-pearl">Our Vision</h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-300">
-                  To become a trusted technology partner for businesses by delivering
-                  meaningful digital experiences and scalable solutions.
-                </p>
-              </div>
-            </Reveal>
-          </div>
+          <Reveal delay={0.06}>
+            <div className="gradient-border-panel h-full p-8 sm:p-10">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-accent/35 bg-accent/15 text-accent-hover">
+                <Compass className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h2 className="mt-6 text-2xl font-bold text-ink-light">Our Vision</h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-muted">
+                To become a trusted technology partner for businesses by delivering
+                meaningful digital experiences and scalable solutions.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Core Values */}
-      <section className="bg-pearl py-20 sm:py-24">
+      <section className="bg-bg-primary py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Our Core Values"
@@ -130,15 +131,15 @@ export default function AboutPage() {
             align="center"
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {siteConfig.coreValues.map((value, index) => (
-              <Reveal key={value.title} delay={Math.min(index * 0.05, 0.25)}>
-                <div className="h-full rounded-2xl border border-border-soft bg-surface p-6 transition-colors hover:border-teal/45">
-                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-blue">
+              <Reveal key={value.title} delay={Math.min(index * 0.03, 0.14)}>
+                <div className="card-dark h-full rounded-2xl p-6 transition-colors hover:border-accent/45">
+                  <span className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-sky">
                     0{index + 1}
                   </span>
-                  <h3 className="mt-3 text-xl font-bold text-ink">{value.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  <h3 className="mt-3 text-xl font-bold text-ink-light">{value.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
                     {value.description}
                   </p>
                 </div>
@@ -149,7 +150,7 @@ export default function AboutPage() {
       </section>
 
       {/* Why Choose SAIVORA */}
-      <section className="bg-surface py-20 sm:py-24">
+      <section className="bg-bg-secondary border-t border-[rgba(148,163,184,0.12)] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Why Choose SAIVORA"
@@ -157,18 +158,18 @@ export default function AboutPage() {
             description="Our working philosophy centers on clarity, engineering discipline, and genuine ownership of your digital future."
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {approachPoints.map((point, index) => (
-              <Reveal key={point.title} delay={Math.min(index * 0.04, 0.24)}>
-                <div className="card-surface h-full rounded-2xl p-6">
+              <Reveal key={point.title} delay={Math.min(index * 0.03, 0.14)}>
+                <div className="card-dark h-full rounded-2xl p-6">
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-teal-dark"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-sky"
                       aria-hidden="true"
                     />
                     <div>
-                      <h3 className="text-base font-bold text-ink">{point.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                      <h3 className="text-base font-bold text-ink-light">{point.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                         {point.description}
                       </p>
                     </div>
@@ -184,7 +185,7 @@ export default function AboutPage() {
         eyebrow="Start Today"
         heading="Let's Build Something Meaningful Together"
         description="Have a website, software system, or digital idea you want to explore? Tell us about your goals and we will be glad to connect."
-        buttonLabel="Get in Touch"
+        buttonLabel="Get a Free Consultation"
         buttonHref="/contact"
       />
     </>

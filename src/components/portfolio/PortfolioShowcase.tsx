@@ -42,13 +42,13 @@ export function PortfolioShowcase() {
   return (
     <div>
       {/* Honest Disclosure Banner */}
-      <div className="mb-8 rounded-2xl border border-blue/20 bg-surface px-5 py-4 text-sm text-ink sm:flex sm:items-center sm:justify-between sm:gap-4">
+      <div className="mb-8 rounded-2xl border border-[rgba(56,189,248,0.22)] bg-bg-secondary px-5 py-4 text-sm text-ink-muted">
         <p className="leading-relaxed">
-          <span className="font-semibold text-navy">Transparency Note:</span> The projects
-          below are internal{" "}
-          <span className="font-semibold text-blue">concept and demo projects</span>{" "}
-          created to demonstrate our design and engineering capabilities. They are not
-          presented as completed client engagements.
+          <span className="font-semibold text-ink-light">Transparency Note:</span> The
+          showcases below are internal{" "}
+          <span className="font-semibold text-sky-soft">concept and demo projects</span>{" "}
+          created to illustrate our design and engineering capabilities. They are not
+          represented as completed client engagements.
         </p>
       </div>
 
@@ -70,8 +70,8 @@ export function PortfolioShowcase() {
               className={cn(
                 "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200",
                 isActive
-                  ? "border-navy bg-navy text-pearl shadow-sm"
-                  : "border-border-soft bg-pearl text-muted hover:border-teal/50 hover:text-ink"
+                  ? "border-accent bg-accent text-white shadow-[0_6px_18px_-8px_rgba(99,102,241,0.75)]"
+                  : "border-[rgba(148,163,184,0.18)] bg-bg-card text-ink-muted hover:border-sky/45 hover:text-ink-light"
               )}
             >
               {category}
@@ -82,18 +82,18 @@ export function PortfolioShowcase() {
 
       {/* Projects Grid */}
       {filteredProjects.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border-soft bg-surface px-6 py-16 text-center">
-          <h3 className="text-lg font-bold text-ink">
+        <div className="rounded-2xl border border-dashed border-[rgba(148,163,184,0.22)] bg-bg-secondary px-6 py-16 text-center">
+          <h3 className="text-lg font-bold text-ink-light">
             No {activeCategory.toLowerCase()} concepts published yet
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
             Additional verified projects and demonstrations will be added to this category
             as they become available.
           </p>
           <button
             type="button"
             onClick={() => setActiveCategory("All Projects")}
-            className="mt-5 inline-flex items-center rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-pearl hover:bg-navy-light"
+            className="mt-5 inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
           >
             View All Projects
           </button>
@@ -106,22 +106,22 @@ export function PortfolioShowcase() {
               key={project.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-              className="card-surface card-surface-hover flex h-full flex-col overflow-hidden rounded-2xl"
+              transition={{ duration: 0.28 }}
+              className="card-dark card-dark-hover flex h-full flex-col overflow-hidden rounded-2xl"
             >
               <div className="relative">
                 <ProjectVisual theme={project.visualTheme} />
-                <span className="absolute top-3 left-3 rounded-full border border-white/25 bg-navy/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#75E8DF] backdrop-blur-sm">
+                <span className="absolute top-3 left-3 rounded-full border border-[rgba(56,189,248,0.3)] bg-bg-primary/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-sky-soft backdrop-blur-sm">
                   {project.label}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-semibold uppercase tracking-wider text-blue">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sky">
                   {project.category}
                 </span>
-                <h3 className="mt-1.5 text-xl font-bold text-ink">{project.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                <h3 className="mt-1.5 text-xl font-bold text-ink-light">{project.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
                   {project.shortDescription}
                 </p>
 
@@ -129,18 +129,18 @@ export function PortfolioShowcase() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-border-soft bg-surface px-2.5 py-1 text-[11px] font-medium text-ink"
+                      className="rounded-md border border-[rgba(148,163,184,0.16)] bg-bg-secondary px-2.5 py-1 text-[11px] font-medium text-ink-muted"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-auto pt-6 flex items-center justify-between gap-3 border-t border-border-soft/80">
+                <div className="mt-auto flex items-center justify-between gap-3 border-t border-[rgba(148,163,184,0.12)] pt-5">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition-colors hover:text-teal-dark"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-light transition-colors hover:text-sky"
                   >
                     View Project
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -151,7 +151,7 @@ export function PortfolioShowcase() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-sky hover:underline"
                     >
                       Live Website
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -172,7 +172,7 @@ export function PortfolioShowcase() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-deep/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
             onClick={() => setSelectedProject(null)}
             role="presentation"
           >
@@ -185,14 +185,14 @@ export function PortfolioShowcase() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-soft bg-pearl shadow-2xl"
+              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[rgba(148,163,184,0.22)] bg-bg-secondary shadow-[0_36px_90px_-24px_rgba(0,0,0,0.9)]"
             >
-              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border-soft bg-pearl/95 px-6 py-4 backdrop-blur-sm">
+              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[rgba(148,163,184,0.15)] bg-bg-secondary/95 px-6 py-4 backdrop-blur-md">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-navy px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#75E8DF]">
+                  <span className="rounded-full border border-[rgba(56,189,248,0.3)] bg-sky/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-soft">
                     {selectedProject.label}
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-blue">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                     {selectedProject.category}
                   </span>
                 </div>
@@ -201,7 +201,7 @@ export function PortfolioShowcase() {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close project details"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-soft text-ink transition-colors hover:bg-surface"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(148,163,184,0.2)] bg-bg-card text-ink-light transition-colors hover:border-sky/50"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -212,26 +212,26 @@ export function PortfolioShowcase() {
               <div className="p-6 sm:p-8">
                 <h2
                   id="project-modal-title"
-                  className="text-2xl font-bold text-ink sm:text-3xl"
+                  className="text-2xl font-bold text-ink-light sm:text-3xl"
                 >
                   {selectedProject.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[15px]">
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
                   {selectedProject.overview}
                 </p>
 
                 <div className="mt-6">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-navy">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-sky-soft">
                     Main Features
                   </h3>
                   <ul className="mt-3 space-y-2.5">
                     {selectedProject.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-2.5 text-sm text-ink"
+                        className="flex items-start gap-2.5 text-sm text-ink-light"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-teal"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-sky"
                           aria-hidden="true"
                         />
                         <span>{feature}</span>
@@ -241,14 +241,14 @@ export function PortfolioShowcase() {
                 </div>
 
                 <div className="mt-6">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-navy">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-sky-soft">
                     Technology Stack
                   </h3>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {selectedProject.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-border-soft bg-surface px-3 py-1 text-xs font-medium text-ink"
+                        className="rounded-md border border-[rgba(148,163,184,0.18)] bg-bg-card px-3 py-1 text-xs font-medium text-ink-light"
                       >
                         {tech}
                       </span>
@@ -256,11 +256,11 @@ export function PortfolioShowcase() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-col gap-3 border-t border-border-soft pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-8 flex flex-col gap-3 border-t border-[rgba(148,163,184,0.14)] pt-6 sm:flex-row sm:items-center sm:justify-between">
                   <Link
                     href="/contact"
                     onClick={() => setSelectedProject(null)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors hover:bg-[#19c4b9]"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
                   >
                     Discuss a Similar Project
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -270,13 +270,13 @@ export function PortfolioShowcase() {
                       href={selectedProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border-soft px-4 py-2.5 text-sm font-semibold text-ink hover:bg-surface"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[rgba(148,163,184,0.2)] px-4 py-2.5 text-sm font-medium text-ink-light hover:border-sky/50"
                     >
                       Visit Live Website
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     </a>
                   ) : (
-                    <span className="text-xs text-muted">
+                    <span className="text-xs text-ink-dim">
                       Internal concept preview — no external live URL.
                     </span>
                   )}

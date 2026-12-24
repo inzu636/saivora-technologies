@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "outline-dark" | "outline-light" | "ghost";
+type Variant = "primary" | "secondary" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 interface ButtonLinkProps {
@@ -16,14 +16,12 @@ interface ButtonLinkProps {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-teal text-navy-deep hover:bg-[#19c4b9] shadow-[0_8px_24px_-10px_rgba(18,175,165,0.65)]",
+    "bg-accent text-white hover:bg-accent-hover shadow-[0_0_0_1px_rgba(99,102,241,0.5),0_10px_28px_-10px_rgba(99,102,241,0.7)] hover:shadow-[0_0_0_1px_rgba(129,140,248,0.65),0_14px_34px_-10px_rgba(99,102,241,0.85)]",
   secondary:
-    "bg-navy text-pearl hover:bg-navy-light shadow-[0_8px_20px_-12px_rgba(20,36,58,0.6)]",
-  "outline-dark":
-    "border border-white/25 bg-white/5 text-white hover:bg-white/12 hover:border-white/40",
-  "outline-light":
-    "border border-border-soft bg-pearl text-ink hover:border-teal/60 hover:bg-surface",
-  ghost: "text-ink hover:text-blue",
+    "bg-bg-card text-ink-light border border-[rgba(148,163,184,0.22)] hover:border-sky/50 hover:bg-bg-elevated",
+  outline:
+    "border border-[rgba(148,163,184,0.22)] bg-white/[0.02] text-ink-light hover:border-accent/55 hover:bg-white/[0.06]",
+  ghost: "text-ink-muted hover:text-ink-light",
 };
 
 const sizeClasses: Record<Size, string> = {
@@ -41,7 +39,7 @@ export function ButtonLink({
   external = false,
 }: ButtonLinkProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium tracking-[-0.01em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky",
     variantClasses[variant],
     sizeClasses[size],
     className

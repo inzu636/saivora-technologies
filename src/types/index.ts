@@ -3,9 +3,9 @@ export type ServiceId =
   | "custom-software-development"
   | "web-application-development"
   | "ecommerce-development"
+  | "mobile-application-development"
   | "ui-ux-design"
-  | "digital-marketing"
-  | "ai-integration"
+  | "ai-integration-automation"
   | "website-maintenance-support";
 
 export type ServiceIconName =
@@ -13,6 +13,7 @@ export type ServiceIconName =
   | "code-2"
   | "app-window"
   | "shopping-bag"
+  | "smartphone"
   | "palette"
   | "trending-up"
   | "sparkles"
@@ -26,7 +27,12 @@ export type ServiceIconName =
   | "building-2"
   | "briefcase"
   | "store"
-  | "layers";
+  | "layers"
+  | "hotel"
+  | "factory"
+  | "database"
+  | "terminal"
+  | "boxes";
 
 export interface ServiceItem {
   id: ServiceId;
@@ -38,7 +44,7 @@ export interface ServiceItem {
   features: string[];
   benefits: string[];
   technologies: string[];
-  accent: "teal" | "blue" | "purple";
+  accent: "indigo" | "sky";
 }
 
 export interface SolutionItem {
@@ -50,7 +56,7 @@ export interface SolutionItem {
   features: string[];
   benefits: string[];
   icon: ServiceIconName;
-  accent: "teal" | "blue" | "purple";
+  accent: "indigo" | "sky";
   relatedService: string;
 }
 
@@ -81,17 +87,39 @@ export interface PortfolioProject {
   technologies: string[];
   visualTheme: ProjectVisualTheme;
   liveUrl?: string; // Only populate when an actual working URL exists
-  accent: "teal" | "blue" | "purple";
+  accent: "indigo" | "sky";
+}
+
+export type ProductStatus = "Available" | "In Development" | "Coming Soon";
+
+export interface ProductItem {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  status: ProductStatus;
+  category: string;
+  highlights: string[];
+  ctaHref?: string;
+}
+
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
 }
 
 export interface NavItem {
   label: string;
   href: string;
+  hasDropdown?: boolean;
 }
 
 export interface ExpertiseItem {
   name: string;
-  category: "Frontend" | "Backend" | "Database" | "Cloud & AI";
+  category: "Frontend" | "Backend" | "Database" | "Styling & AI";
   enabled: boolean;
 }
 
@@ -115,6 +143,7 @@ export interface CoreValueItem {
 export interface WhyChooseItem {
   title: string;
   description: string;
+  tag: string;
 }
 
 export interface ContactSubmission {

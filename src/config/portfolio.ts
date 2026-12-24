@@ -30,7 +30,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     visualTheme: "corporate",
-    accent: "teal",
+    accent: "sky",
   },
   {
     id: "ecommerce-shopping-platform-concept",
@@ -49,7 +49,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     technologies: ["Next.js", "React.js", "Node.js", "MongoDB"],
     visualTheme: "ecommerce",
-    accent: "blue",
+    accent: "indigo",
   },
   {
     id: "healthcare-appointment-platform-concept",
@@ -68,7 +68,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     technologies: ["React.js", "Next.js", "TypeScript", "Node.js"],
     visualTheme: "healthcare",
-    accent: "teal",
+    accent: "sky",
   },
   {
     id: "education-management-dashboard-concept",
@@ -87,7 +87,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     technologies: ["Next.js", "Express.js", "MongoDB", "Tailwind CSS"],
     visualTheme: "education",
-    accent: "purple",
+    accent: "indigo",
   },
   {
     id: "real-estate-website-concept",
@@ -106,7 +106,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Lucide React"],
     visualTheme: "realestate",
-    accent: "blue",
+    accent: "indigo",
   },
   {
     id: "business-management-application-concept",
@@ -125,6 +125,6 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     technologies: ["Node.js", "Express.js", "React.js", "MongoDB"],
     visualTheme: "management",
-    accent: "purple",
+    accent: "indigo",
   },
 ];

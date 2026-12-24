@@ -5,7 +5,6 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   align?: "left" | "center";
-  theme?: "light" | "dark";
   className?: string;
 }
 
@@ -14,48 +13,23 @@ export function SectionHeading({
   title,
   description,
   align = "left",
-  theme = "light",
   className,
 }: SectionHeadingProps) {
-  const isDark = theme === "dark";
   const isCenter = align === "center";
 
   return (
-    <div
-      className={cn(
-        "max-w-2xl",
-        isCenter && "mx-auto text-center",
-        className
-      )}
-    >
+    <div className={cn("max-w-2xl", isCenter && "mx-auto text-center", className)}>
       {eyebrow ? (
-        <span
-          className={cn(
-            "mb-3 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em]",
-            isDark
-              ? "border-teal/35 bg-teal/10 text-[#66E1D8]"
-              : "border-border-soft bg-pearl text-teal-dark"
-          )}
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[rgba(56,189,248,0.28)] bg-sky/[0.08] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-soft">
+          <span className="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden="true" />
           {eyebrow}
         </span>
       ) : null}
-      <h2
-        className={cn(
-          "text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl",
-          isDark ? "text-pearl" : "text-ink"
-        )}
-      >
+      <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-ink-light sm:text-4xl lg:text-[2.65rem]">
         {title}
       </h2>
       {description ? (
-        <p
-          className={cn(
-            "mt-4 text-base leading-relaxed sm:text-[17px]",
-            isDark ? "text-slate-300" : "text-muted"
-          )}
-        >
+        <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-[17px]">
           {description}
         </p>
       ) : null}

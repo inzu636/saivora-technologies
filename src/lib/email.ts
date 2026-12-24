@@ -83,9 +83,9 @@ export async function sendContactInquiryEmail(
   <body style="margin:0;padding:24px;background-color:#F4F7FA;font-family:Inter,Arial,sans-serif;color:#192B42;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background:#FFFFFF;border:1px solid #E5EBF2;border-radius:12px;overflow:hidden;">
       <tr>
-        <td style="background:#14243A;padding:24px 28px;color:#FFFFFF;">
-          <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#12AFA5;font-weight:700;">SAIVORA TECHNOLOGIES</div>
-          <h1 style="margin:8px 0 0;font-size:20px;line-height:1.3;font-weight:700;color:#FFFFFF;">New Website Inquiry</h1>
+        <td style="background:#080D1B;padding:24px 28px;color:#F8FAFC;">
+          <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#38BDF8;font-weight:700;">SAIVORA TECHNOLOGIES</div>
+          <h1 style="margin:8px 0 0;font-size:20px;line-height:1.3;font-weight:700;color:#F8FAFC;">New Website Inquiry</h1>
         </td>
       </tr>
       <tr>
@@ -108,8 +108,8 @@ export async function sendContactInquiryEmail(
               <td style="padding:10px 0;border-bottom:1px solid #E5EBF2;font-size:14px;">${safeCompany}</td>
             </tr>
             <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #E5EBF2;color:#68788C;font-size:13px;">Service Required</td>
-              <td style="padding:10px 0;border-bottom:1px solid #E5EBF2;font-size:14px;font-weight:600;color:#2864DC;">${safeService}</td>
+              <td style="padding:10px 0;border-bottom:1px solid #E5EBF2;color:#64748B;font-size:13px;">Service Required</td>
+              <td style="padding:10px 0;border-bottom:1px solid #E5EBF2;font-size:14px;font-weight:600;color:#4F46E5;">${safeService}</td>
             </tr>
             <tr>
               <td style="padding:10px 0;border-bottom:1px solid #E5EBF2;color:#68788C;font-size:13px;">Project Budget</td>
@@ -143,6 +143,7 @@ export async function sendContactInquiryEmail(
     });
 
     if (result.error) {
+      console.error("[contact-api] Resend rejected email send:", result.error.name || "unknown_error");
       return {
         sent: false,
         error: "Unable to send your inquiry right now. Please try again later.",
@@ -150,7 +151,11 @@ export async function sendContactInquiryEmail(
     }
 
     return { sent: true };
-  } catch {
+  } catch (err) {
+    console.error(
+      "[contact-api] Unexpected error sending inquiry email:",
+      err instanceof Error ? err.name : "unknown_error"
+    );
     return {
       sent: false,
       error: "An unexpected error occurred while sending your inquiry. Please try again later.",

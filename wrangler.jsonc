@@ -18,6 +18,9 @@
       }
     }
   ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://saivora.online"
+  },
   "observability": {
     "enabled": true
   }

@@ -1,141 +1,114 @@
 # SAIVORA TECHNOLOGIES — Official Website
 
-**Tagline:** Technology with Purpose
+**Tagline:** Technology with Purpose  
+**Live Website:** https://saivora.online (`www.saivora.online` redirects `301` → apex)  
+**Workers URL:** https://saivora-technologies.saivora-tech.workers.dev
 
-Production-ready corporate website for **SAIVORA TECHNOLOGIES**, built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide React**, **Zod**, and **Resend**.
+Production corporate website for **SAIVORA TECHNOLOGIES**, built with **Next.js 16 (App Router)**, **React 19**, **TypeScript 6**, **Tailwind CSS v4**, **Framer Motion**, **Lucide React**, **Zod 4**, and **Resend**, deployed on **Cloudflare Workers (Free Plan)** via **`@opennextjs/cloudflare`**.
 
 ---
 
-## Pages Implemented
+## Tech Stack
+
+- **Framework:** Next.js `16.5.3` (App Router, Turbopack), React `19.3.1`, TypeScript `6.0.3`
+- **Styling & UI:** Tailwind CSS `4.3.5`, Framer Motion, Lucide React
+- **Typography:** `Space Grotesk` (headings) + `Inter` (body) via `next/font/google`
+- **Forms & Email:** Zod `4` client/server validation, honeypot spam protection, Cloudflare native Rate Limit binding (`5 req/60s`), Resend API (`Reply-To` set to customer email)
+- **Hosting & Adapter:** Cloudflare Workers Free Plan via `@opennextjs/cloudflare` + Wrangler `4`
+
+---
+
+## Website Routes
 
 | Route | Description |
 |---|---|
-| `/` | Homepage (Hero, Services Overview, About Preview, Why Choose Us, Expertise, Working Process, Industries, CTA) |
-| `/about` | About Us (Who We Are, Mission, Vision, Core Values, Approach, CTA) |
-| `/services` | Detailed Services page (8 dedicated service sections with features, benefits & technologies) |
-| `/solutions` | Business Solutions page (7 problem-to-solution categories) |
-| `/portfolio` | Portfolio Showcase with category filters, detail modals, and clearly labelled Concept/Demo projects |
-| `/contact` | Contact page with validated inquiry form, honeypot, rate limiting, and Resend API handler |
-| `/privacy-policy` | Draft Privacy Policy (requires legal/business review before formal publication) |
-| `/terms` | Draft Terms & Conditions (requires legal/business review before formal publication) |
-| `404` | Custom branded Not Found page |
-| `/sitemap.xml` | Dynamic XML sitemap |
-| `/robots.txt` | Dynamic robots configuration |
+| `/` | Homepage (Hero, Technology Marquee, Services, Industries, Bento Why Choose Us, 6-Step Process Timeline, Portfolio Preview, SAIVORA Products Studio, Contact Form) |
+| `/about` | Who We Are, Mission, Vision, Core Values & Approach |
+| `/services` | Detailed 8 service sections with anchor links, features, benefits & tech |
+| `/solutions` | 7 business problem-to-solution categories |
+| `/portfolio` | Interactive concept/demo showcase with category filters & detail modal |
+| `/contact` | Inquiry form with validation, honeypot, rate limiting & Resend delivery |
+| `/privacy-policy` | Draft Privacy Policy (requires legal review before removing Draft Notice) |
+| `/terms` | Draft Terms & Conditions (requires legal review before removing Draft Notice) |
+| `404` | Custom branded Not Found page (`noindex`) |
+| `/sitemap.xml` | Dynamic XML sitemap (`https://saivora.online/...`) |
+| `/robots.txt` | Crawler rules pointing to `https://saivora.online/sitemap.xml` |
 
 ---
 
-## Getting Started Locally
+## Local Setup
 
 ### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env.local`:
+### 2. Configure Local Environment Variables
+Copy `.env.example` to `.env.local` and fill in values locally (never commit `.env.local` or real secrets):
+
 ```bash
 cp .env.example .env.local
 ```
 
-Update the variables as your official business details and service keys become available:
-
 | Variable | Purpose | Scope |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Production URL without trailing slash (e.g., `https://saivoratechnologies.com`) | Public |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Public company email displayed on Contact & Footer | Public |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Country code + digits (e.g., `919876543210`). Leave blank to keep floating WhatsApp button disabled. | Public |
-| `NEXT_PUBLIC_BUSINESS_LOCATION` | Official business location (hidden when blank) | Public |
-| `NEXT_PUBLIC_LINKEDIN_URL` | LinkedIn profile URL (hidden when blank) | Public |
-| `NEXT_PUBLIC_INSTAGRAM_URL` | Instagram profile URL (hidden when blank) | Public |
-| `NEXT_PUBLIC_FACEBOOK_URL` | Facebook profile URL (hidden when blank) | Public |
-| `RESEND_API_KEY` | Resend API key for contact form delivery | Server only |
-| `CONTACT_TO_EMAIL` | Official inbox that receives website inquiries | Server only |
-| `CONTACT_FROM_EMAIL` | Verified sender email in Resend (e.g., `SAIVORA <noreply@yourdomain.com>`) | Server only |
+| `NEXT_PUBLIC_SITE_URL` | Public production origin (no trailing slash), e.g. `https://saivora.online` | Public (build-time & runtime) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional public business email shown in Contact/Footer | Public |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional WhatsApp number with country code (digits only) | Public |
+| `NEXT_PUBLIC_BUSINESS_LOCATION` | Optional official business location | Public |
+| `NEXT_PUBLIC_LINKEDIN_URL` | Optional LinkedIn URL | Public |
+| `NEXT_PUBLIC_INSTAGRAM_URL` | Optional Instagram URL | Public |
+| `NEXT_PUBLIC_FACEBOOK_URL` | Optional Facebook URL | Public |
+| `RESEND_API_KEY` | Resend API key for contact form delivery | **Secret (server-only)** |
+| `CONTACT_TO_EMAIL` | Recipient inbox for contact form submissions | **Secret (server-only)** |
+| `CONTACT_FROM_EMAIL` | Verified sender address in Resend | **Secret (server-only)** |
 
-> **Important:** Never prefix `RESEND_API_KEY` or other secrets with `NEXT_PUBLIC_`, and never commit `.env.local`.
+> **Security:** Never prefix `RESEND_API_KEY` or other secrets with `NEXT_PUBLIC_`. Note that `.env.production` stores only the public, non-secret `NEXT_PUBLIC_SITE_URL=https://saivora.online` for reproducible SEO builds.
 
-### 3. Run Development Server
+### 3. Run Locally
 ```bash
 npm run dev
 ```
 
 Open `http://localhost:3000`.
 
-### 4. Production Verification Commands
+### 4. Verification & Build Commands
 ```bash
-npm run typecheck
-npm run lint
-npm run build
-npm run start
+npm run typecheck    # TypeScript strict check
+npm run lint         # ESLint check
+npm run build        # Standard Next.js production build
+npm run cf:build     # OpenNext Cloudflare Worker build (.open-next/)
+npm run cf:preview   # Build + preview locally in Cloudflare workerd
 ```
 
 ---
 
-## Centralized Content & Brand Assets
+## Cloudflare Workers Deployment
 
-All key business information and assets are separated for easy updates:
+Production configuration lives in:
+- `wrangler.jsonc` — Worker name (`saivora-technologies`), `workers_dev: true`, `custom_domain: true` for `saivora.online`, `ASSETS` binding, `CONTACT_RATE_LIMITER` (`5 req/60s` free native rate limit), and public `NEXT_PUBLIC_SITE_URL` var.
+- `open-next.config.ts` — Static-first OpenNext Cloudflare config.
+- `public/_headers` — Security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) applied on static assets.
 
-- **Brand Config & Contact Details:** `src/config/site.ts`
-- **Header & Footer Navigation:** `src/config/navigation.ts`
-- **Services Content:** `src/config/services.ts`
-- **Solutions Content:** `src/config/solutions.ts`
-- **Portfolio Projects:** `src/config/portfolio.ts`
-- **Logo Assets (replace with official logo later):**
-  - `public/logo/saivora-logo-dark.svg` (for Midnight Navy / dark backgrounds)
-  - `public/logo/saivora-logo-light.svg` (for Pearl White / light backgrounds)
-  - `public/logo/saivora-mark.svg` (standalone geometric S symbol)
-- **Icons & Social Preview:**
-  - `src/app/icon.svg`
-  - `src/app/apple-icon.tsx`
-  - `src/app/opengraph-image.tsx`
-
----
-
-## Resend Email Configuration
-
-The contact endpoint lives at `POST /api/contact` (`src/app/api/contact/route.ts`) and implements:
-
-1. Server-side validation with **Zod** (`src/lib/validation.ts`)
-2. **Honeypot** field check (`website`)
-3. Basic **rate limiting** (`src/lib/rate-limit.ts` — 5 requests per IP per 10 minutes; for multi-region distributed rate limiting in production, pair with Upstash Redis or Vercel KV)
-4. HTML escaping & sanitization before rendering email body
-5. Delivery via **Resend** (`src/lib/email.ts`)
-
-> **Live delivery note:** Live email delivery requires a valid `RESEND_API_KEY`, a verified sending domain configured in your Resend account, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL`. Without these variables, the endpoint safely returns HTTP `503` with a clear configuration message and does not falsely claim an email was sent.
-
----
-
-## GitHub & Vercel Deployment Instructions
-
-### 1. Push to GitHub
+### Deploy Updates
 ```bash
-git init
-git add .
-git commit -m "Initial SAIVORA TECHNOLOGIES website"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+npx wrangler login        # One-time auth
+npm run cf:deploy         # Runs cf:build && opennextjs-cloudflare deploy
 ```
 
-### 2. Deploy on Vercel
-1. Sign in to your own Vercel account and click **Add New → Project**.
-2. Import your GitHub repository.
-3. Keep the default **Next.js** framework preset (`npm run build`).
-4. Add the environment variables from `.env.example` under **Project Settings → Environment Variables**.
-5. Click **Deploy**.
-
-### 3. Connect Your Custom Domain & SSL
-1. Go to **Project Settings → Domains** in Vercel.
-2. Add your domain (e.g., `saivoratechnologies.com` and `www.saivoratechnologies.com`).
-3. Update the DNS `A` / `CNAME` records at your domain registrar as instructed by Vercel.
-4. Vercel automatically provisions and renews the HTTPS SSL certificate.
-5. Set `NEXT_PUBLIC_SITE_URL` to your final `https://` domain and redeploy so canonical URLs, `sitemap.xml`, and `robots.txt` use the production domain.
+### Manage Production Secrets (Encrypted in Cloudflare)
+```bash
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put CONTACT_TO_EMAIL
+npx wrangler secret put CONTACT_FROM_EMAIL
+npx wrangler secret list  # Lists secret names only
+```
 
 ---
 
-## Phase 2 (Planned Future Expansion)
+## Key Project Files & Assets
 
-This codebase keeps Phase 1 free of fake admin logins or unnecessary databases while remaining structured for future additions:
-- Database persistence (MongoDB / PostgreSQL) for inquiry logging
-- Secure admin authentication for inquiry & portfolio management
-- Google Analytics & Google Search Console verification tags when official IDs are ready
+- **Config & Content:** `src/config/site.ts`, `navigation.ts`, `services.ts`, `solutions.ts`, `portfolio.ts`, `products.ts`
+- **Contact API & Mail:** `src/app/api/contact/route.ts`, `src/lib/validation.ts`, `src/lib/rate-limit.ts`, `src/lib/email.ts`
+- **Logos:** `public/logo/saivora-logo-dark.svg`, `public/logo/saivora-logo-light.svg`, `public/logo/saivora-mark.svg`
+- **Static SEO/Social Assets:** `src/app/icon.svg`, `src/app/apple-icon.png`, `src/app/opengraph-image.png`

@@ -24,6 +24,7 @@ export default function SolutionsPage() {
         eyebrow="Business Solutions"
         title="Solving Real Business Challenges With Technology"
         description="Every solution is mapped from a clear operational problem to a practical digital system—built to improve clarity, efficiency, and long-term capability."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
       />
 
       <section className="bg-bg-primary py-16 sm:py-20">

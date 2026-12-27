@@ -20,6 +20,7 @@ export default function TermsPage() {
         eyebrow="Legal Information"
         title="Terms & Conditions"
         description={`Draft terms governing the use of the ${siteConfig.companyName} website and informational content.`}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]}
       />
 
       <section className="bg-bg-primary py-16 sm:py-20">

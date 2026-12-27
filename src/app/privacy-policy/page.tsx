@@ -20,6 +20,7 @@ export default function PrivacyPolicyPage() {
         eyebrow="Legal Information"
         title="Privacy Policy"
         description={`How ${siteConfig.companyName} handles information collected through this website.`}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
       />
 
       <section className="bg-bg-primary py-16 sm:py-20">

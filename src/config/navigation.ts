@@ -4,35 +4,26 @@ export const mainNavItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services", hasDropdown: true },
-  { label: "Industries", href: "/#industries" },
-  { label: "Products", href: "/#products" },
+  { label: "Industries", href: "/industries" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const footerQuickLinks: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "Products", href: "/#products" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const footerServiceLinks: NavItem[] = [
-  { label: "Website Development", href: "/services#website-development" },
-  { label: "Custom Software", href: "/services#custom-software-development" },
-  { label: "Web Applications", href: "/services#web-application-development" },
-  { label: "Mobile Applications", href: "/services#mobile-application-development" },
-  { label: "AI & Automation", href: "/services#ai-integration-automation" },
-];
-
-export const footerIndustryLinks: NavItem[] = [
-  { label: "Hospitality", href: "/#industries" },
-  { label: "Healthcare", href: "/#industries" },
-  { label: "Education", href: "/#industries" },
-  { label: "Real Estate", href: "/#industries" },
-  { label: "Retail & E-commerce", href: "/#industries" },
+  { label: "Website Development", href: "/services/website-development" },
+  { label: "Custom Software", href: "/services/custom-software" },
+  { label: "Web Applications", href: "/services/web-app-development" },
+  { label: "E-commerce", href: "/services/ecommerce" },
+  { label: "Mobile Apps", href: "/services/mobile-app-development" },
+  { label: "AI & Automation", href: "/services/ai-automation" },
 ];
 
 export const legalLinks: NavItem[] = [

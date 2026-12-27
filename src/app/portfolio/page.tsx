@@ -17,11 +17,12 @@ export default function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Portfolio"
-        title="Concept & Demonstration Showcase"
-        description="A curated set of internal demonstration concepts illustrating how we approach websites, web applications, e-commerce platforms, and custom business software."
+        title="Our Work & Concept Showcase"
+        description="A curated collection of demonstration and concept projects illustrating our approach to websites, web applications, e-commerce platforms, and custom business software."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Portfolio" }]}
       />
 
-      <section className="bg-bg-primary py-16 sm:py-20">
+      <section className="bg-bg-primary py-16 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PortfolioShowcase />
         </div>
@@ -29,9 +30,9 @@ export default function PortfolioPage() {
 
       <CtaBand
         eyebrow="Your Project Next"
-        heading="Want to Build Something Tailored to Your Brand?"
+        heading="Have an Idea? Let's Build Something Great Together."
         description="Share your vision and let's turn your concept into a working, maintainable digital product."
-        buttonLabel="Let's Discuss Your Project"
+        buttonLabel="Start Your Project"
         buttonHref="/contact"
       />
     </>

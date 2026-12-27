@@ -1,12 +1,11 @@
-export type ServiceId =
+export type ServiceSlug =
   | "website-development"
-  | "custom-software-development"
-  | "web-application-development"
-  | "ecommerce-development"
-  | "mobile-application-development"
+  | "custom-software"
+  | "web-app-development"
+  | "ecommerce"
+  | "mobile-app-development"
   | "ui-ux-design"
-  | "ai-integration-automation"
-  | "website-maintenance-support";
+  | "ai-automation";
 
 export type ServiceIconName =
   | "globe"
@@ -35,14 +34,17 @@ export type ServiceIconName =
   | "boxes";
 
 export interface ServiceItem {
-  id: ServiceId;
+  id: ServiceSlug;
+  href: string;
   title: string;
   shortTitle: string;
+  eyebrow: string;
   shortDescription: string;
   fullDescription: string;
   icon: ServiceIconName;
   features: string[];
   benefits: string[];
+  deliverables: string[];
   technologies: string[];
   accent: "indigo" | "sky";
 }
@@ -117,6 +119,11 @@ export interface NavItem {
   hasDropdown?: boolean;
 }
 
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 export interface ExpertiseItem {
   name: string;
   category: "Frontend" | "Backend" | "Database" | "Styling & AI";
@@ -127,11 +134,13 @@ export interface ProcessStep {
   number: string;
   title: string;
   description: string;
+  deliverables: string[];
 }
 
 export interface IndustryItem {
   name: string;
   description: string;
+  solutions: string[];
   icon: ServiceIconName;
 }
 

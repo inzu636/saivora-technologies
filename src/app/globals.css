@@ -2,16 +2,17 @@
 
 @theme inline {
   --color-bg-primary: #080D1B;
-  --color-bg-secondary: #0E1628;
-  --color-bg-card: #111D32;
-  --color-bg-elevated: #16233D;
+  --color-bg-secondary: #0D1628;
+  --color-bg-card: #111E33;
+  --color-bg-elevated: #162640;
   --color-accent: #6366F1;
   --color-accent-hover: #7577F5;
   --color-sky: #38BDF8;
   --color-sky-soft: #7DD3FC;
+  --color-highlight: #A5B4FC;
   --color-ink-light: #F8FAFC;
-  --color-ink-muted: #94A3B8;
-  --color-ink-dim: #64748B;
+  --color-ink-muted: #A1AEC2;
+  --color-ink-dim: #73829A;
   --color-line: rgba(148, 163, 184, 0.15);
   --color-line-strong: rgba(148, 163, 184, 0.28);
 
@@ -52,45 +53,37 @@
   }
 }
 
-/* Subtle architectural atmospheres */
 .bg-hero-atmosphere {
   background-color: #080D1B;
   background-image:
-    radial-gradient(ellipse 60% 45% at 72% 18%, rgba(99, 102, 241, 0.18), transparent 60%),
-    radial-gradient(ellipse 48% 42% at 88% 68%, rgba(56, 189, 248, 0.12), transparent 62%),
-    radial-gradient(ellipse 42% 38% at 18% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    radial-gradient(ellipse 62% 48% at 74% 18%, rgba(99, 102, 241, 0.18), transparent 62%),
+    radial-gradient(ellipse 46% 40% at 88% 72%, rgba(56, 189, 248, 0.12), transparent 64%),
+    radial-gradient(ellipse 40% 34% at 12% 10%, rgba(56, 189, 248, 0.06), transparent 58%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
 }
 
 .bg-section-grid {
-  background-color: #0E1628;
+  background-color: #0D1628;
   background-image:
-    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(99, 102, 241, 0.1), transparent 65%),
+    radial-gradient(ellipse 52% 42% at 50% 0%, rgba(99, 102, 241, 0.09), transparent 65%),
     linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 64px 64px, 64px 64px;
 }
 
 .text-brand-gradient {
-  background: linear-gradient(115deg, #F8FAFC 12%, #38BDF8 54%, #818CF8 92%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-accent-gradient {
-  background: linear-gradient(115deg, #38BDF8 0%, #6366F1 100%);
+  background: linear-gradient(112deg, #F8FAFC 10%, #A5B4FC 50%, #38BDF8 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .card-dark {
-  background-color: #111D32;
+  background-color: #111E33;
   border: 1px solid rgba(148, 163, 184, 0.15);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 44px -28px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 42px -28px rgba(0, 0, 0, 0.72);
 }
 
 .card-dark-hover {
@@ -102,16 +95,15 @@
 
 .card-dark-hover:hover {
   transform: translateY(-3px);
-  border-color: rgba(99, 102, 241, 0.5);
-  background-color: #14223B;
-  box-shadow: 0 1px 0 rgba(56, 189, 248, 0.12) inset, 0 24px 54px -24px rgba(10, 18, 38, 0.9), 0 0 0 1px rgba(56, 189, 248, 0.12);
+  border-color: rgba(99, 102, 241, 0.48);
+  background-color: #14233C;
+  box-shadow: 0 1px 0 rgba(56, 189, 248, 0.12) inset, 0 24px 52px -24px rgba(4, 10, 24, 0.9), 0 0 0 1px rgba(56, 189, 248, 0.12);
 }
 
-/* Subtle animated gradient border on featured panels */
 .gradient-border-panel {
   position: relative;
-  border-radius: 1.5rem;
-  background: #111D32;
+  border-radius: 1.25rem;
+  background: #111E33;
   z-index: 0;
 }
 
@@ -123,10 +115,10 @@
   padding: 1px;
   background: linear-gradient(
     130deg,
-    rgba(56, 189, 248, 0.45),
     rgba(99, 102, 241, 0.45),
+    rgba(56, 189, 248, 0.42),
     rgba(148, 163, 184, 0.14),
-    rgba(56, 189, 248, 0.35)
+    rgba(165, 180, 252, 0.36)
   );
   background-size: 260% 260%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -164,7 +156,7 @@
 
 @keyframes subtleGlowPulse {
   0%, 100% {
-    opacity: 0.42;
+    opacity: 0.4;
   }
   50% {
     opacity: 0.62;
@@ -175,6 +167,22 @@
   animation: subtleGlowPulse 8s ease-in-out infinite;
 }
 
+@keyframes whatsappPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45), 0 10px 26px -6px rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0), 0 10px 26px -6px rgba(37, 211, 102, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 26px -6px rgba(37, 211, 102, 0.55);
+  }
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsappPulse 2.8s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -182,7 +190,8 @@
 
   .gradient-border-panel::before,
   .animate-marquee,
-  .animate-ambient-glow {
+  .animate-ambient-glow,
+  .animate-whatsapp-pulse {
     animation: none !important;
   }
 

@@ -107,10 +107,12 @@ export function PortfolioShowcase() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28 }}
-              className="card-dark card-dark-hover flex h-full flex-col overflow-hidden rounded-2xl"
+              className="card-dark card-dark-hover group flex h-full flex-col overflow-hidden rounded-2xl"
             >
-              <div className="relative">
-                <ProjectVisual theme={project.visualTheme} />
+              <div className="relative overflow-hidden">
+                <div className="transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                  <ProjectVisual theme={project.visualTheme} />
+                </div>
                 <span className="absolute top-3 left-3 rounded-full border border-[rgba(56,189,248,0.3)] bg-bg-primary/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-sky-soft backdrop-blur-sm">
                   {project.label}
                 </span>

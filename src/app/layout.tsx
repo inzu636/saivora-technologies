@@ -5,6 +5,8 @@ import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { BackToTop } from "@/components/layout/BackToTop";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 
 const inter = Inter({
@@ -66,11 +68,13 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>
+          <ScrollProgress />
           <Header />
           <main id="main-content" className="flex-1">
             {children}
           </main>
           <Footer />
+          <BackToTop />
           <WhatsAppButton />
         </MotionProvider>
       </body>

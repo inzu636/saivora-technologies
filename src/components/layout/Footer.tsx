@@ -76,7 +76,7 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li className="inline-flex items-start gap-2.5 text-ink-muted">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky" aria-hidden="true" />
-                <span>{siteConfig.location.short}</span>
+                <span>{siteConfig.location.full}</span>
               </li>
 
               <li>
@@ -122,7 +122,7 @@ export function Footer() {
                     className="inline-flex items-center gap-2.5 text-ink-muted transition-colors hover:text-[#25D366]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />
-                    <span>WhatsApp Chat</span>
+                    <span>WhatsApp: {siteConfig.contact.whatsappDisplay}</span>
                   </a>
                 ) : (
                   <Link

@@ -28,7 +28,7 @@ export function WhatsAppButton() {
     </span>
   );
 
-  // Uses verified WHATSAPP_NUMBER when configured; otherwise routes safely to /contact (never a fake phone number).
+  // Opens the official WhatsApp chat directly when configured; falls back safely to /contact if unset.
   return (
     <div className="fixed right-5 bottom-5 z-40 sm:right-6 sm:bottom-6">
       {whatsappUrl ? (
@@ -46,7 +46,7 @@ export function WhatsAppButton() {
       ) : (
         <Link
           href="/contact"
-          aria-label="Chat With Us (WhatsApp number pending configuration)"
+          aria-label="Chat With Us"
           title="Chat With Us"
           className={buttonClasses}
         >

@@ -18,19 +18,31 @@ function cleanPlaceholder(value: string | undefined): string {
   return trimmed;
 }
 
-// Editable WhatsApp configuration — replace placeholder with real number including country code (e.g. "9198XXXXXXXX").
-// Never commit or invent a fake phone number.
-export const WHATSAPP_NUMBER = "[YOUR_WHATSAPP_NUMBER_WITH_COUNTRY_CODE]";
+// Official business contact defaults (env vars can override when configured)
+export const WHATSAPP_NUMBER = "918406884196";
+const OFFICIAL_PHONE = "+91 9508107544";
+const OFFICIAL_EMAIL = "mrinzu636@gmail.com";
+const OFFICIAL_LOCATION_FULL = "Malika Sanjay Nagar, Malad East, Mumbai, Maharashtra, India";
+const OFFICIAL_LOCATION_SHORT = "Malika Sanjay Nagar, Malad East, Mumbai, India";
 
 const rawSiteUrl = cleanPlaceholder(process.env.NEXT_PUBLIC_SITE_URL);
 const normalizedSiteUrl = rawSiteUrl ? rawSiteUrl.replace(/\/+$/, "") : "";
 
-const resolvedWhatsapp = cleanPlaceholder(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_NUMBER).replace(
-  /[^\d]/g,
-  ""
-);
-const resolvedPhone = cleanPlaceholder(process.env.NEXT_PUBLIC_CONTACT_PHONE);
-const resolvedEmail = cleanPlaceholder(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
+const resolvedWhatsapp = cleanPlaceholder(
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_NUMBER
+).replace(/[^\d]/g, "");
+const resolvedPhone = cleanPlaceholder(process.env.NEXT_PUBLIC_CONTACT_PHONE) || OFFICIAL_PHONE;
+const resolvedEmail = cleanPlaceholder(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || OFFICIAL_EMAIL;
+const resolvedLocation =
+  cleanPlaceholder(process.env.NEXT_PUBLIC_BUSINESS_LOCATION) || OFFICIAL_LOCATION_FULL;
+
+function formatWhatsappDisplay(digits: string): string {
+  if (!digits) return "";
+  if (digits.startsWith("91") && digits.length === 12) {
+    return `+91 ${digits.slice(2)}`;
+  }
+  return `+${digits}`;
+}
 
 export const siteConfig = {
   companyName: "SAIVORA TECHNOLOGIES",
@@ -44,25 +56,25 @@ export const siteConfig = {
   canonicalBase: normalizedSiteUrl || "http://localhost:3000",
   isProductionUrlConfigured: Boolean(normalizedSiteUrl),
 
-  // Verified business location (area level only — no street address invented)
+  // Official business location
   location: {
-    short: "Malad West, Mumbai, India",
-    full: "Malad West, Mumbai, Maharashtra, India",
+    short: OFFICIAL_LOCATION_SHORT,
+    full: resolvedLocation,
     mapsEmbedUrl:
-      "https://www.google.com/maps?q=Malad+West,+Mumbai,+Maharashtra,+India&output=embed",
+      "https://www.google.com/maps?q=Malika+Sanjay+Nagar,+Malad+East,+Mumbai,+Maharashtra,+India&output=embed",
     mapsDirectionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=Malad+West,+Mumbai,+Maharashtra,+India",
+      "https://www.google.com/maps/dir/?api=1&destination=Malika+Sanjay+Nagar,+Malad+East,+Mumbai,+Maharashtra,+India",
   },
 
-  // Contact details — uses verified env values when configured, otherwise editable placeholders on Contact page.
+  // Official contact details (supports NEXT_PUBLIC_* env overrides)
   contact: {
     email: resolvedEmail,
-    emailDisplay: resolvedEmail || "[YOUR EMAIL ADDRESS]",
+    emailDisplay: resolvedEmail,
     phone: resolvedPhone,
-    phoneDisplay: resolvedPhone || "[YOUR PHONE NUMBER]",
-    whatsapp: resolvedWhatsapp, // Digits only including country code when configured
-    whatsappDisplay: resolvedWhatsapp ? `+${resolvedWhatsapp}` : "[YOUR_WHATSAPP_NUMBER_WITH_COUNTRY_CODE]",
-    location: cleanPlaceholder(process.env.NEXT_PUBLIC_BUSINESS_LOCATION) || "Malad West, Mumbai, Maharashtra, India",
+    phoneDisplay: resolvedPhone,
+    whatsapp: resolvedWhatsapp, // Digits only including country code
+    whatsappDisplay: formatWhatsappDisplay(resolvedWhatsapp),
+    location: resolvedLocation,
   },
 
   // Social profiles — only rendered publicly when valid URLs are configured.

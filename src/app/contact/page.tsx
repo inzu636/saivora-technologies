@@ -15,7 +15,7 @@ import { getConfiguredSocials, getWhatsappUrl, siteConfig } from "@/config/site"
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact SAIVORA TECHNOLOGIES in Malad West, Mumbai, Maharashtra, India. Share your project requirements for websites, software, web apps, mobile apps, and AI automation.",
+    "Contact SAIVORA TECHNOLOGIES in Malika Sanjay Nagar, Malad East, Mumbai, Maharashtra, India. Share your project requirements for websites, software, web apps, mobile apps, and AI automation.",
   alternates: {
     canonical: "/contact",
   },
@@ -118,6 +118,31 @@ export default function ContactPage() {
                     )}
                   </div>
                 </li>
+
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#25D366]/30 bg-[#25D366]/10 text-[#6EE79E]">
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-dim">
+                      WhatsApp
+                    </div>
+                    {whatsappUrl ? (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-ink-light hover:text-[#6EE79E]"
+                      >
+                        {siteConfig.contact.whatsappDisplay}
+                      </a>
+                    ) : (
+                      <p className="font-mono text-xs text-ink-dim">
+                        {siteConfig.contact.whatsappDisplay}
+                      </p>
+                    )}
+                  </div>
+                </li>
               </ul>
 
               {/* Direct Action Buttons */}
@@ -204,11 +229,11 @@ export default function ContactPage() {
               ) : null}
             </div>
 
-            {/* Live Google Maps Embed — Malad West, Mumbai, Maharashtra, India */}
+            {/* Live Google Maps Embed — Malika Sanjay Nagar, Malad East, Mumbai, Maharashtra, India */}
             <div className="card-dark overflow-hidden rounded-2xl">
               <div className="relative aspect-[16/10] w-full bg-bg-secondary">
                 <iframe
-                  title="SAIVORA TECHNOLOGIES location — Malad West, Mumbai, Maharashtra, India"
+                  title="SAIVORA TECHNOLOGIES location — Malika Sanjay Nagar, Malad East, Mumbai, Maharashtra, India"
                   src={siteConfig.location.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -219,9 +244,9 @@ export default function ContactPage() {
               <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="text-sm font-semibold text-ink-light">
-                    Malad West, Mumbai
+                    Malika Sanjay Nagar, Malad East
                   </div>
-                  <div className="text-xs text-ink-muted">Maharashtra, India</div>
+                  <div className="text-xs text-ink-muted">Mumbai, Maharashtra, India</div>
                 </div>
                 <a
                   href={siteConfig.location.mapsDirectionsUrl}

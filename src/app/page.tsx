@@ -25,6 +25,10 @@ export default function HomePage() {
   const socials = getConfiguredSocials();
   const featuredProjects = portfolioProjects.slice(0, 3);
 
+  const normalizedPhone = siteConfig.contact.phone
+    ? siteConfig.contact.phone.replace(/[^\d+]/g, "")
+    : "";
+
   const organizationJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -32,8 +36,29 @@ export default function HomePage() {
     slogan: siteConfig.tagline,
     description: siteConfig.description,
     areaServed: "IN",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Malika Sanjay Nagar, Malad East",
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
     ...(siteConfig.isProductionUrlConfigured ? { url: siteConfig.websiteUrl } : {}),
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
+    ...(normalizedPhone ? { telephone: normalizedPhone } : {}),
+    ...(normalizedPhone || siteConfig.contact.email
+      ? {
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              contactType: "customer service",
+              areaServed: "IN",
+              ...(normalizedPhone ? { telephone: normalizedPhone } : {}),
+              ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
+            },
+          ],
+        }
+      : {}),
     ...(socials.length > 0 ? { sameAs: socials.map((s) => s.href) } : {}),
   };
 
